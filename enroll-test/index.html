@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#cfe5f3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Enroll">
+<title>TEST Benefits Enrollment | SR Insurance Brokerage</title>
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; height: 100dvh; background: #cfe5f3; overflow: hidden; overscroll-behavior: none; }
+  #app { position: fixed; top: 0; left: 0; right: 0; bottom: 0; width: 100%; height: 100%; height: 100dvh; border: 0; margin: 0; padding: 0; display: block; background: #cfe5f3; }
+  #ld { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+        font: 600 17px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color: #1a5fa8; text-align: center; padding: 24px; }
+  #ld a { display: none; color: #1a5fa8; font-weight: 700; }
+  #ld.slow a { display: inline; }
+</style>
+</head>
+<body>
+<div id="ld">
+  <div>Opening your benefits enrollment&hellip;</div>
+  <a id="direct" href="#">Taking a while? Tap here to open it directly.</a>
+</div>
+<iframe id="app" title="Benefits enrollment" allow="microphone; camera; clipboard-write; clipboard-read; fullscreen" allowfullscreen></iframe>
+<script>
+  // TEST COPY for the office only (phone version under review). SR Insurance Brokerage: the enrollment app on our own address, so the Google banner does not show.
+  // Everything after the "?" in this page's address (for example a personal link's k=...) is passed to the app unchanged.
+  var APP = "https://script.google.com/macros/s/AKfycbzUcUeKntjG_SXD8SIGMJDe_L6LzN7fDz2emHpQMSX-suVAz5FO1ew7UrDg1KkBuPIT/exec";
+  var target = APP + (location.search || "") + (location.hash || "");
+  var f = document.getElementById("app"), ld = document.getElementById("ld");
+  document.getElementById("direct").href = target;
+  f.onload = function () { ld.style.display = "none"; };
+  setTimeout(function () { if (ld.style.display !== "none") ld.className = "slow"; }, 10000);
+  f.src = target;
+  // The app asks this page to go to its top whenever Continue or Back moves to the next page.
+  window.addEventListener("message", function (e) {
+    var o = String(e.origin || "");
+    if (!/^https:\/\/([a-z0-9-]+\.)*(googleusercontent\.com|script\.google\.com)$/.test(o)) return;
+    if (e.data && e.data.v5 === "scrolltop") { try { window.scrollTo(0, 0); document.documentElement.scrollTop = 0; document.body.scrollTop = 0; } catch (x) {} }
+  });
+</script>
+</body>
+</html>
