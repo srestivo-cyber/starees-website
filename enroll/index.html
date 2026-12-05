@@ -32,6 +32,12 @@
   f.onload = function () { ld.style.display = "none"; };
   setTimeout(function () { if (ld.style.display !== "none") ld.className = "slow"; }, 10000);
   f.src = target;
+  // The app asks this page to go to its top whenever Continue or Back moves to the next page.
+  window.addEventListener("message", function (e) {
+    var o = String(e.origin || "");
+    if (!/^https:\/\/([a-z0-9-]+\.)*(googleusercontent\.com|script\.google\.com)$/.test(o)) return;
+    if (e.data && e.data.v5 === "scrolltop") { try { window.scrollTo(0, 0); document.documentElement.scrollTop = 0; document.body.scrollTop = 0; } catch (x) {} }
+  });
 </script>
 </body>
 </html>
