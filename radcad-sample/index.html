@@ -390,7 +390,7 @@ ol.steps{margin:6px 0 10px 20px;padding:0}ol.steps li{margin:6px 0}
 .fbtns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px}
 @media (max-width:520px){.cpol.pg .pn{font-size:22px}.tab{font-size:13px;padding:6px 11px}}
 
-/* ===== StarEES theme (Dec 15 2026): navy, gold and ivory, light backgrounds, like the Fitzpatrick and Duca CADs ===== */
+/* ===== StarEES theme (Dec 15 2026): navy, gold and ivory, light backgrounds, like the earlier CADs ===== */
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;700&display=swap');
 :root{--ink:#3a4150;--mute:#6b6358;--line:#e3dccb;--navy:#0e2a47;--royal:#1d4e89;--blue:#1d4e89;--gold:#faf5ec;--goldb:#b8893d;--goldd:#8f6a2c;--ivory:#fdfaf4;--sky:#e9f0f7;--wine:#8b2e2e;--rose:#fbf0ee;--roseb:#e8c3bd;--sage:#eef5ee;--serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;--sans:'DM Sans',Arial,Helvetica,sans-serif}
 html,body{background:#f6f2ea}
@@ -501,7 +501,7 @@ table.cw-t td b{font:600 18px var(--serif);color:var(--navy)}
 .cw-done{background:#eef5ee;border-radius:12px;padding:12px 16px;color:#2c5a35;margin:8px 0}
 @media (max-width:560px){.cw-name{font-size:36px}.cw-welcome{font-size:21px}.cw-letter{font-size:17.5px;padding:14px 16px}.cw-head h2{font-size:23px}.cw-go{font-size:21px}.mh .pill{display:none}.cw-kv b,.cw-touch b,.cw-field>b{font-size:19px}}
 
-/* ===== Dec 15 color pass: burgundy accents like the Duca CAD, more color on screen (no purple, light backgrounds only) ===== */
+/* ===== Dec 15 color pass: burgundy accents like the earlier CAD, more color on screen (no purple, light backgrounds only) ===== */
 #app{border-top:6px solid var(--navy);box-shadow:inset 0 3px 0 var(--wine),0 1px 0 var(--line),0 10px 40px rgba(14,42,71,.06)}
 .mh{border-bottom:2px solid var(--goldb)}
 .mh .mono{background:var(--wine);color:#fff}
@@ -802,7 +802,7 @@ function wellCardHtml(){
   return h;
 }
 
-/* ===================== COVER CHECKS (Gary's flow) ===================== */
+/* ===================== COVER CHECKS (the earlier flow) ===================== */
 var CV={done:false,a:{},err:'',when:''},C={work:S.work};
 function pTable(p){
   var h='<div class="scroll"><table class="ptab2"><tr><th>Relationship</th><th>Name</th><th>Gender</th><th>Date of birth</th></tr>';
@@ -974,7 +974,7 @@ function polsHtml(){
     h+='</div>';});
   return h;
 }
-/* ----- Your claims (from Scott's claim record): per policy, per person, year by year ----- */
+/* ----- Your claims (from the claim record): per policy, per person, year by year ----- */
 var YOPEN={};
 function stCell(c){
   var s=c.status;
@@ -1030,7 +1030,7 @@ function officeHtml(){
   return '<details class="docs office"><summary>FOR OUR OFFICE ONLY: '+S.miss.length+' PARTS TO FINISH BEFORE THIS GOES TO '+esc(String(S.client.first).toUpperCase())+'<span class="small">This box comes off before the client sees the page.</span></summary><div class="in"><ol>'+S.miss.map(function(c){return '<li>'+esc(String(c).toUpperCase())+'</li>';}).join('')+'</ol></div></details>';
 }
 
-/* ===================== WELLNESS CLAIM WIZARD (Gary's) ===================== */
+/* ===================== WELLNESS CLAIM WIZARD (the earlier) ===================== */
 var VIEW='main',WPK=null;
 var WT=[
  {k:'mam',n:'Mammogram',s:'Mammogram',x:242.4,y:406.8,mam:1},
@@ -1051,7 +1051,7 @@ var WT=[
  {k:'therm',n:'Thermography',s:'Thermography',x:453.3,y:339.9},
  {k:'bio',n:'Biopsy',s:'Biopsy',x:453.3,y:406.8},
  {k:'oth',n:'Another screening test (type it in)',s:'Other'}];
-/* where things go on Aflac's form NYZ06197CA, in pixels of the 935 x 1210 form picture (Gary's FG, unchanged) */
+/* where things go on Aflac's form NYZ06197CA, in pixels of the 935 x 1210 form picture (the earlier FG, unchanged) */
 var FG={k:110/72,
  td:{e:[114,139,164,189,214,238,263,288,312],y0:508,y1:539},
  pap:{e:[130,155,180,204,229,254,278,304,328],y0:658,y1:689},
@@ -1272,7 +1272,7 @@ function wpadInit(){
   WPAD={clear:function(){ctx.clearRect(0,0,cv.width,cv.height);drawn=false;}};
   if(WSIG){var im=new Image();im.onload=function(){ctx.drawImage(im,0,0);drawn=true;};im.src=WSIG;}
 }
-/* one PDF of the pre-filled forms for the people she picks (Gary's builder) */
+/* one PDF of the pre-filled forms for the people she picks (the earlier builder) */
 function wpdfBuild(imgs){
   var o=[],kids=[],n=imgs.length,i,k;for(i=0;i<n;i++)kids.push((3+3*i)+' 0 R');
   o[1]='<< /Type /Catalog /Pages 2 0 R >>';o[2]='<< /Type /Pages /Kids ['+kids.join(' ')+'] /Count '+n+' >>';
@@ -1642,7 +1642,7 @@ ftr=function(){return '<div class="ftr">This is a brief summary. Your policy con
 
 /* ===================== NEXT VERSION (Dec 15 2026, Sal's full redo) =====================
    Loaded last. Built from the best of the earlier RadCADs:
-   - Wellness (Shanique / Gary / Duca grid + the claim wizard): every year still available, per person,
+   - Wellness (earlier grid + the claim wizard): every year still available, per person,
      "Would you like to file some claims?", tap a year, the form fills in for that person, then the date,
      the test and the doctor (doctors on record + Enter a new doctor). No client-facing "Make my PDF".
    - Who is covered: one card per person, clean for any size of family. Family members on file who are not
