@@ -1362,6 +1362,8 @@ if(TEST){$('tmbar').style.display='block';$('gtm').style.display='block';}
 function norm(v){return String(v||'').replace(/\s+/g,'').toLowerCase();}
 $('gform').addEventListener('submit',function(e){e.preventDefault();var ok=(S.codes||[]).some(function(c){return norm(c)===norm($('gcode').value);});
   if(ok){$('gate').style.display='none';render();window.scrollTo(0,0);}else{$('gerr').textContent='That code does not match. Please check it and try again.';}});
+/* Dec 18 2026, Sal: test page opens with no code (training Nova) */
+if(TEST){$('gate').style.display='none';setTimeout(function(){$('gcode').value=(S.codes||[''])[0];$('gform').dispatchEvent(new Event('submit',{cancelable:true}));},0);}
 /* ===================== BY-PRODUCT LAYER (Dec 15 2026) =====================
    After the cover checks: Overview tab, one tab per product, then Forms and papers.
    Only the open tab is drawn. A tab change scrolls to the top. The tab bar is not fixed to the screen. */
