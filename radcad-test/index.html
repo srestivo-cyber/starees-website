@@ -1255,7 +1255,9 @@ function jlLine(){var fn=S.client.first||'',fam=jlFam();
 function jlAnd(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];}
 function jlFirstYear(){var ys=[];(S.well||[]).forEach(function(w){ys=ys.concat(w.years);});return ys.length?Math.min.apply(null,ys):S.year;}
 function jlAfterDetails(){JL.ph=(S.well||[]).length?'screen':'other';return jlLine();}
-function jlHeard(w){var t=String(w||'').trim();JL.words='';JL.heard=t;JL.tool=true;var out;try{out=jlStep(t);}finally{JL.tool=false;}JL.line=out;jlLoud();jlDraw();return out;}
+/* Jennifer's voice agent drops a short thank-you that stands as its own sentence, so the page joins it to the question. */
+function jlOne(t){var m=String(t).match(/^((?:Thank you|Wonderful|Great|Okay|That is okay)[^.!?]*[.!])\s+(.+)$/);if(!m)return t;var r=m[2];if(!/^(I |I'|[A-Z][a-z]+,)/.test(r))r=r.charAt(0).toLowerCase()+r.slice(1);if(/^and /.test(r))r=r.slice(4);return m[1].replace(/[.!]$/,'')+', and '+r;}
+function jlHeard(w){var t=String(w||'').trim();JL.words='';JL.heard=t;JL.tool=true;var out;try{out=jlStep(t);}finally{JL.tool=false;}out=jlOne(out);JL.line=out;jlLoud();jlDraw();return out;}
 function jlStep(t){var fn=S.client.first||'',me=pr('s');
   if(!t)return JL.line;
   if(/\b(office|real person|human|call you|talk to someone)\b/i.test(t))return 'You can call or text our office any time at '+OFF.phone+'. '+JL.line;
@@ -1265,14 +1267,14 @@ function jlStep(t){var fn=S.client.first||'',me=pr('s');
     return 'Sorry, I did not catch that. Am I speaking with '+fn+'? Please say yes or no.';
   case 'name':var nm=jlCap(t).split(' ')[0];if(!nm)return 'Sorry, I did not catch your name. What is your first name?';jlRec('First name',nm,nm.toLowerCase()===fn.toLowerCase());JL.ph='dob';return 'Thank you, '+nm+'. '+jlLine();
   case 'dob':var d=jlDate(t);if(!d)return 'I did not catch the whole date. Please say the month, the day and the year, like March 4, 1986.';
-    var ok=d===me.dob;jlRec('Date of birth',d,ok);JL.ph='phone';return (ok?'Thank you, that matches our records. ':'Thank you. I wrote down '+jlSayDate(d)+', and our office will check it against Aflac. ')+jlLine();
+    var ok=d===me.dob;jlRec('Date of birth',d,ok);JL.ph='phone';return (ok?'Thank you, that matches our records. ':'I wrote down '+jlSayDate(d)+', and our office will check it against Aflac. ')+jlLine();
   case 'phone':if(jlNo(t)&&!/\d/.test(t)){JL.ph='email';return 'That is okay. '+jlLine();}var ph=jlPhone(t);if(!ph)return 'I did not catch all ten digits. Please say the phone number again, with the area code.';
     var okp=jlDigits(ph)===jlDigits(S.contact.mobile||'');jlRec('Phone',ph,okp);JL.ph='email';return (okp?'Thank you, that matches. ':'Thank you, I have that number. ')+jlLine();
   case 'email':if(/\b(skip|don'?t have|do not have|no email|none)\b/i.test(t)){JL.ph=jlOpenFam()||jlFam().length?'fam':'';return 'That is okay. '+(JL.ph?jlLine():jlAfterDetails());}
     var em=jlEmail(t);if(!em)return 'I could not catch that one. Please say it again, like jane at gmail dot com, or type it on the screen.';
     var oke=em===String(S.contact.email||'').toLowerCase();jlRec('Email',em,oke);JL.ph=(jlOpenFam()||jlFam().length)?'fam':'';return (oke?'Thank you, that matches. ':'Thank you, I have '+em.replace('@',' at ').replace(/\./g,' dot ')+'. ')+(JL.ph?jlLine():jlAfterDetails());
-  case 'fam':if(jlFam().length){if(jlNo(t)){jlRec('Family','Everyone is listed',1);return 'Great. '+jlAfterDetails();}if(jlYes(t)){JL.ph='famwho';return jlLine();}}
-    var who=jlCap(t.replace(/\b(and|my|wife|husband|son|daughter|kids|children|spouse)\b/gi,' '));if(!who||/^just me$/i.test(t))return 'Great. '+jlAfterDetails();
+  case 'fam':if(jlFam().length){if(jlNo(t)){jlRec('Family','Everyone is listed',1);return jlAfterDetails();}if(jlYes(t)){JL.ph='famwho';return jlLine();}}
+    var who=jlCap(t.replace(/\b(and|my|wife|husband|son|daughter|kids|children|spouse)\b/gi,' '));if(!who||/^just me$/i.test(t))return jlAfterDetails();
     jlRec('Family to add',who,0);return 'Thank you, I added '+who+'. Our office will add them to your page. '+jlAfterDetails();
   case 'famwho':var w2=jlCap(t.replace(/\b(and|my|wife|husband|son|daughter|spouse)\b/gi,' '));if(!w2)return jlLine();jlRec('Family to add',w2,0);return 'Thank you, I added '+w2+'. Our office will add them to your page. '+jlAfterDetails();
   case 'screen':if(jlNo(t)){JL.ph='other';return 'Okay. '+jlLine();}
