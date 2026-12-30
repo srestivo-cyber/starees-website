@@ -1212,9 +1212,9 @@ function jlStart(){if(JL.busy||JL.c)return;JL.on=true;JL.busy=true;var n=++JL.n;
     clientTools:{person_said:function(p){return jlHeard(String(p&&p.words||JL.words||''));}},
     onMessage:function(m){if(n!==JL.n||!m)return;var who=m.source||m.role;JL.log.push([who,m.message]);if(window.JEN_LOG)JEN_LOG.push([who,m.message]);
       if(who==='user'&&!/^\[FORM\]/.test(m.message)){JL.words=m.message;JL.heard=m.message;jlDraw();}},
-    onModeChange:function(m){if(n===JL.n)jlTalking(!!m&&m.mode==='speaking');},
+    onModeChange:function(m){if(n!==JL.n)return;if(m&&m.mode==='speaking')JL.said=true;jlTalking(!!m&&m.mode==='speaking');},
     onInterruption:function(){if(n===JL.n){clearTimeout(JL.low);JL.low=0;jlTalking(false);}},
-    onDisconnect:function(){if(n!==JL.n)return;JL.c=null;JL.busy=false;jlTalking(false);},onError:function(){}});})
+    onDisconnect:function(){if(n!==JL.n)return;var was=JL.said;JL.c=null;JL.busy=false;if(JL.on&&!was)JL.err='Jennifer\'s voice is not available right now. Her words show here, and you can type your answers.';jlTalking(false);},onError:function(){}});})
   .then(function(c){if(n!==JL.n){try{c.endSession();}catch(e){}return;}JL.c=c;JL.busy=false;jlPerk();jlSay(JL.line);},
    function(e){if(n!==JL.n)return;JL.busy=false;JL.c=null;JL.err=(e&&/NotAllowed|Permission|denied/i.test(e.name+' '+e.message))?'Your microphone is off. You can still type your answers here.':'Jennifer\'s voice did not connect. Her words show here, and you can type your answers.';jlDraw();});}
 function jlStop(){JL.n++;clearInterval(JL.ear);var c=JL.c;JL.c=null;JL.busy=false;JL.talk=false;if(c)try{Promise.resolve(c.endSession()).catch(function(){});}catch(e){}jlDraw();}
